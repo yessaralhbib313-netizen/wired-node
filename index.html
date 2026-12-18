@@ -1113,7 +1113,9 @@ function bindYouTube(){
 }
 
 let ytAccessToken='',ytCurrentVideo='',ytCurrentChannel='';
-const ytClientId=()=>{try{return localStorage.getItem('yt_client_id')||''}catch(e){return ''}};
+/* Public OAuth client ID for the Wired Node GitHub Pages origin. */
+const GOOGLE_CLIENT_ID='307103718682-tpniavtqjkl53g8q1fmmmfus9qovqquo.apps.googleusercontent.com';
+const ytClientId=()=>{try{return localStorage.getItem('yt_client_id')||GOOGLE_CLIENT_ID}catch(e){return GOOGLE_CLIENT_ID}};
 function ytAuthStatus(msg){const el=$('#yt-auth-status');if(el)el.textContent=msg}
 function ytSetAuthUI(){
   const signed=!!ytAccessToken,like=$('#yt-like'),sub=$('#yt-subscribe');
